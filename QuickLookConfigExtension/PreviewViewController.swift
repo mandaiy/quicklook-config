@@ -1,6 +1,5 @@
 import Cocoa
 import Quartz
-import QuickLookConfigKit
 
 /// View controller that renders the Quick Look preview of a configuration file.
 ///
