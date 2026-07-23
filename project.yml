@@ -1,0 +1,62 @@
+name: QuickLookConfig
+
+options:
+  bundleIdPrefix: com.mandaiy.quicklookconfig
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+packages:
+  Highlightr:
+    url: https://github.com/raspu/Highlightr
+    from: 2.3.0
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Use ad-hoc signing so local builds and CI succeed without a team certificate.
+    # Even with ad-hoc signing, entitlements such as the sandbox take effect on the same machine.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+
+targets:
+  QuickLookConfig:
+    type: application
+    platform: macOS
+    sources:
+      - QuickLookConfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mandaiy.quicklookconfig
+        INFOPLIST_FILE: QuickLookConfig/Info.plist
+        CODE_SIGN_ENTITLEMENTS: QuickLookConfig/QuickLookConfig.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - target: QuickLookConfigExtension
+
+  QuickLookConfigExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - QuickLookConfigExtension
+      - Sources/QuickLookConfigKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mandaiy.quicklookconfig.extension
+        INFOPLIST_FILE: QuickLookConfigExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: QuickLookConfigExtension/QuickLookConfigExtension.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - package: Highlightr
+
+schemes:
+  QuickLookConfig:
+    build:
+      targets:
+        QuickLookConfig: all
+    run:
+      config: Debug
+    archive:
+      config: Release

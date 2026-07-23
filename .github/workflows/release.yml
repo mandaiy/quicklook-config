@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Select Xcode 16
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: "16"
+
+      - name: Build (Release)
+        run: make build
+
+      - name: Package .app into zip
+        id: package
+        run: |
+          set -euo pipefail
+          APP_PATH="build/Build/Products/Release/QuickLookConfig.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::Built app not found at $APP_PATH"
+            exit 1
+          fi
+          ditto -c -k --keepParent "$APP_PATH" QuickLookConfig.zip
+          SHA256="$(shasum -a 256 QuickLookConfig.zip | awk '{print $1}')"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "Computed SHA256: $SHA256"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: QuickLookConfig.zip
+          generate_release_notes: true
+          body: |
+            ## QuickLook Config
+
+            Unzip `QuickLookConfig.zip` and launch `QuickLookConfig.app` once to
+            register the Quick Look extension with macOS.
+
+            **SHA256 (`QuickLookConfig.zip`)**
+            ```
+            ${{ steps.package.outputs.sha256 }}
+            ```
