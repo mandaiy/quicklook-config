@@ -1,0 +1,26 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+
+# SPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Generated Xcode project (regenerated via `make project`)
+*.xcodeproj/
+
+# Bundled XcodeGen binary (downloaded via Makefile)
+bin/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Archives
+*.xcarchive
