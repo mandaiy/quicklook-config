@@ -28,6 +28,9 @@
 			<array>
 				<string>public.yaml</string>
 				<string>public.json</string>
+				<!-- public.toml is the system-declared type on recent macOS;
+				     org.tomllang.toml is kept for older systems that lack it. -->
+				<string>public.toml</string>
 				<string>org.tomllang.toml</string>
 			</array>
 			<key>QLSupportsSearchableItems</key>

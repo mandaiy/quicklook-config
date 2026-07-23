@@ -35,7 +35,7 @@ public enum SyntaxLanguage: CaseIterable {
             self = .yaml
         } else if contentType.conforms(to: .json) {
             self = .json
-        } else if contentType.identifier == "org.tomllang.toml" {
+        } else if contentType.identifier == "public.toml" || contentType.identifier == "org.tomllang.toml" {
             self = .toml
         } else {
             return nil
