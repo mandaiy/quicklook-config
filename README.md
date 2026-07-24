@@ -49,3 +49,7 @@ You can check the registration status with `qlmanage -m plugins`.
 
 - **Release** (`.github/workflows/release.yml`): On a `v*` tag push or manual dispatch, it runs a Release build → packages the `.app` into a zip → outputs the SHA256 → creates a GitHub Release automatically.
 - **Build** (`.github/workflows/build.yml`): CI that runs a Release build. Its triggers are currently disabled.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
