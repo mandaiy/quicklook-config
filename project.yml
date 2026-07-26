@@ -33,6 +33,7 @@ targets:
         INFOPLIST_FILE: QuickLookConfig/Info.plist
         CODE_SIGN_ENTITLEMENTS: QuickLookConfig/QuickLookConfig.entitlements
         ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
       - target: QuickLookConfigExtension
 
